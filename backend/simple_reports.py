@@ -149,7 +149,9 @@ def generate_pdf_report(quotation_id, extracted_data, purchase_order):
         ContentType='application/pdf'
     )
     
-    return f"https://{bucket_name}.s3.amazonaws.com/{pdf_key}"
+    return s3_client.generate_presigned_url('get_object', 
+                                           Params={'Bucket': bucket_name, 'Key': pdf_key}, 
+                                           ExpiresIn=3600)
 
 def generate_csv_report(quotation_id, extracted_data, purchase_order):
     """Generate CSV report and upload to S3 with public access"""
@@ -207,7 +209,9 @@ def generate_csv_report(quotation_id, extracted_data, purchase_order):
         ContentType='text/csv'
     )
     
-    return f"https://{bucket_name}.s3.amazonaws.com/{csv_key}"
+    return s3_client.generate_presigned_url('get_object', 
+                                           Params={'Bucket': bucket_name, 'Key': csv_key}, 
+                                           ExpiresIn=3600)
 
 def generate_summary(extracted_data, purchase_order):
     """Generate processing summary"""

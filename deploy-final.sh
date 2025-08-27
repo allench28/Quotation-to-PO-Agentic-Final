@@ -34,10 +34,7 @@ aws s3 ls s3://$DOCS_BUCKET --region $REGION > /dev/null || { echo "Error: Faile
 aws s3 ls s3://$WEB_BUCKET --region $REGION > /dev/null || { echo "Error: Failed to create WEB_BUCKET"; exit 1; }
 echo "S3 buckets verified successfully"
 
-# Make both buckets public
-aws s3api put-public-access-block --bucket $DOCS_BUCKET --public-access-block-configuration "BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false" --region $REGION
-aws s3api put-bucket-policy --bucket $DOCS_BUCKET --policy "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"PublicReadGetObject\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::$DOCS_BUCKET/*\"}]}" --region $REGION
-
+# Make WEB_BUCKET public (DOCS_BUCKET stays private)
 aws s3api put-public-access-block --bucket $WEB_BUCKET --public-access-block-configuration "BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false" --region $REGION
 aws s3api put-bucket-policy --bucket $WEB_BUCKET --policy "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"PublicReadGetObject\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::$WEB_BUCKET/*\"}]}" --region $REGION
 
